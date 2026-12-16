@@ -1,0 +1,437 @@
+/* =========================================
+   1. VARIÁVEIS E ESTILOS GERAIS (CORES CCM)
+   ========================================= */
+:root {
+  --cor-primaria: #173557;      /* Pantone 648 C - Azul CCM (RGB 23, 53, 87) */
+  --cor-primaria-escura: #0f243d;
+  --cor-secundaria: #70853d;    /* Pantone 575 C - Verde CCM (RGB 112, 133, 61) */
+  --cor-secundaria-clara: #899f51;
+  --cor-destaque: #70853d;      /* Detalhes e indicadores na cor CCM */
+  --cor-fundo: #f4f6f5;         /* Fundo neutro claro */
+  --cor-branco: #ffffff;        /* Branco */
+  --cor-preto: #171717;         /* Preto */
+  --cor-texto: #171717;
+  --cor-texto-suave: #3f4642;
+  --cor-borda: #cbd2ce;
+  --largura-max: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+}
+
+a {
+  color: var(--cor-primaria);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--cor-secundaria);
+  text-decoration: underline;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--cor-secundaria);
+  color: var(--cor-branco);
+  padding: 8px 16px;
+  font-weight: bold;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+}
+
+.container {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   2. CABEÇALHO E MENU PRINCIPAL COMPACTO
+   ========================================= */
+#topo {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  border-bottom: 3px solid var(--cor-secundaria);
+}
+
+#topo > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  gap: 16px;
+}
+
+.identidade-escola {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.identidade-escola img {
+  background-color: var(--cor-branco);
+  border-radius: 50%;
+  padding: 4px;
+  object-fit: contain;
+}
+
+.titulo-site {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.identidade-escola p {
+  font-size: 0.85rem;
+  color: #e6ecf2;
+  margin-top: 3px;
+}
+
+#btn-menu-mobile {
+  display: none;
+  background-color: var(--cor-secundaria);
+  color: var(--cor-branco);
+  border: none;
+  padding: 7px 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Barra de Navegação mais compacta + animações ao passar o cursor */
+#menu-principal {
+  background-color: var(--cor-primaria-escura);
+}
+
+#menu-principal > ul {
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 16px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#menu-principal li {
+  position: relative;
+}
+
+#menu-principal > ul > li > a {
+  display: block;
+  color: var(--cor-branco);
+  padding: 9px 11px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+#menu-principal > ul > li > a::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 0;
+  height: 2.5px;
+  background-color: var(--cor-secundaria-clara);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+#menu-principal > ul > li > a:hover,
+#menu-principal > ul > li > a[aria-current="page"],
+#menu-principal > ul > li.tem-submenu:hover > a,
+#menu-principal > ul > li.tem-submenu.aberto > a {
+  background-color: var(--cor-secundaria);
+  color: var(--cor-branco);
+}
+
+#menu-principal > ul > li > a:hover::after,
+#menu-principal > ul > li > a[aria-current="page"]::after,
+#menu-principal > ul > li.tem-submenu:hover > a::after,
+#menu-principal > ul > li.tem-submenu.aberto > a::after {
+  transform: scaleX(1);
+}
+
+/* Submenu Suspenso (Dropdown) com animação suave */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 235px;
+  background-color: var(--cor-primaria-escura);
+  list-style: none;
+  border-top: 2px solid var(--cor-secundaria);
+  box-shadow: 0 10px 20px rgba(23, 23, 23, 0.28);
+  z-index: 500;
+  animation: aparecerSubmenu 0.18s ease forwards;
+}
+
+@keyframes aparecerSubmenu {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tem-submenu:hover .submenu,
+.tem-submenu.aberto .submenu {
+  display: block;
+}
+
+.submenu a {
+  display: block;
+  color: var(--cor-branco);
+  font-weight: 400;
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  transition: background-color 0.2s ease, padding-left 0.2s ease, color 0.2s ease;
+}
+
+.submenu a:hover,
+.submenu a[aria-current="page"] {
+  background-color: var(--cor-secundaria);
+  padding-left: 20px;
+  color: var(--cor-branco);
+}
+
+/* =========================================
+   3. CONTEÚDO PRINCIPAL, NOTÍCIAS E SEÇÕES
+   ========================================= */
+main {
+  max-width: var(--largura-max);
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+.cabecalho-pagina {
+  background-color: var(--cor-branco);
+  padding: 22px 24px;
+  border-radius: 8px;
+  border-left: 5px solid var(--cor-primaria);
+  margin-bottom: 22px;
+  box-shadow: 0 1px 3px rgba(23, 23, 23, 0.08);
+}
+
+.cabecalho-pagina h1 {
+  color: var(--cor-primaria);
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+.cabecalho-pagina p {
+  color: var(--cor-texto-suave);
+}
+
+main section {
+  background-color: var(--cor-branco);
+  padding: 22px 24px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(23, 23, 23, 0.08);
+}
+
+main h2 {
+  color: var(--cor-primaria);
+  font-size: 1.28rem;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--cor-fundo);
+  border-left: 4px solid var(--cor-secundaria);
+  padding-left: 10px;
+}
+
+main h3 {
+  color: var(--cor-preto);
+  font-size: 1.05rem;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+main p {
+  margin-bottom: 12px;
+}
+
+main ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+main li {
+  margin-bottom: 8px;
+}
+
+.grid-cards,
+.grid-noticias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.card,
+.noticia-card {
+  background-color: var(--cor-fundo);
+  padding: 18px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover,
+.noticia-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(23, 53, 87, 0.12);
+  border-color: var(--cor-secundaria);
+}
+
+.noticia-data {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cor-branco);
+  background-color: var(--cor-secundaria);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   4. RODAPÉ PADRÃO + REDES SOCIAIS
+   ========================================= */
+#rodape {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  margin-top: 40px;
+  border-top: 4px solid var(--cor-secundaria);
+}
+
+.rodape-redes {
+  background-color: var(--cor-primaria-escura);
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.rodape-redes .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rodape-redes-titulo {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cor-branco);
+}
+
+.lista-redes-sociais {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.lista-redes-sociais a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--cor-branco);
+  color: var(--cor-primaria);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.lista-redes-sociais a:hover {
+  transform: translateY(-2px) scale(1.06);
+  background-color: var(--cor-secundaria);
+  color: var(--cor-branco);
+}
+
+.rodape-base {
+  padding: 20px;
+}
+
+.copyright {
+  font-size: 0.88rem;
+  color: #e6ecf2;
+  text-align: center;
+}
+
+/* =========================================
+   5. RESPONSIVIDADE (CELULAR E TABLET)
+   ========================================= */
+@media (max-width: 768px) {
+  #btn-menu-mobile {
+    display: inline-block;
+  }
+
+  #menu-principal {
+    display: none;
+  }
+
+  #menu-principal.ativo {
+    display: block;
+  }
+
+  #menu-principal > ul {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  #menu-principal > ul > li > a {
+    padding: 11px 16px;
+    font-size: 0.92rem;
+  }
+
+  #menu-principal > ul > li > a::after {
+    display: none;
+  }
+
+  .submenu {
+    position: static;
+    box-shadow: none;
+    background-color: var(--cor-preto);
+    padding-left: 16px;
+    animation: none;
+  }
+}
